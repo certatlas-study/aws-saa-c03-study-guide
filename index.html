@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Certified Solutions Architect – Associate (SAA-C03) Study Guide | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for AWS SAA-C03: AWS Certified Solutions Architect – Associate (SAA-C03) Study Guide.">
+<link rel="canonical" href="https://certatlas-study.github.io/aws-saa-c03-study-guide/">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">CertAtlas · AWS SAA-C03</a>
+<nav aria-label="Study guide"><a href="index.html" aria-current="page">Home</a><a href="docs/quick-reference-tables.html">Quick reference</a><a href="docs/saa-c03-study-roadmap-article.html">Full roadmap guide</a><a href="docs/sample-flashcards.html">Sample flashcards</a><a href="docs/study-roadmap-4-weeks.html">4-week roadmap</a></nav></header>
+<main id="content">
+<h1 id="aws-certified-solutions-architect--associate-saa-c03-study-guide">AWS Certified Solutions Architect – Associate (SAA-C03) Study Guide</h1>
+<p>A free, original study guide for the <strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong> exam. It has quick-reference comparison tables for the most common architecture decisions, self-quiz flashcards you can use right here on GitHub, and a 4-week study plan built around the official domain weights.</p>
+<p>Everything here is written as an <strong>unofficial study aid</strong>. It is meant to sit alongside the official AWS exam guide, AWS documentation, and your main course, not replace them.</p>
+<hr />
+<h2 id="exam-snapshot-saa-c03">Exam snapshot: SAA-C03</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exam</td>
+<td>AWS Certified Solutions Architect – Associate</td>
+</tr>
+<tr>
+<td>Exam code</td>
+<td>SAA-C03</td>
+</tr>
+<tr>
+<td>Exam guide</td>
+<td>Official SAA-C03 Exam Guide <strong>v1.1 (October 29, 2026)</strong></td>
+</tr>
+<tr>
+<td>Questions</td>
+<td>65 (50 scored and 15 unscored pretest questions)</td>
+</tr>
+<tr>
+<td>Question types</td>
+<td>Multiple choice and multiple response</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>130 minutes</td>
+</tr>
+<tr>
+<td>Passing score</td>
+<td>720 on a scaled score of 100–1,000</td>
+</tr>
+<tr>
+<td>Scoring</td>
+<td>Compensatory: you pass or fail the exam as a whole, not per domain</td>
+</tr>
+<tr>
+<td>Domains</td>
+<td>4 (see table below)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Always confirm current exam details and the latest exam guide on the official AWS Certification website before you book.</p>
+</blockquote>
+<hr />
+<h2 id="the-4-domains-and-how-to-split-your-study-time">The 4 domains and how to split your study time</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Domain</th>
+<th>Weight</th>
+<th>Suggested share of study time</th>
+<th>Task statements (Exam Guide v1.1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Design Secure Architectures</td>
+<td><strong>30%</strong></td>
+<td>~3 in 10 sessions</td>
+<td>1.1 Secure access to AWS resources · 1.2 Secure workloads and applications · 1.3 Appropriate data security controls</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Design Resilient Architectures</td>
+<td><strong>26%</strong></td>
+<td>~1 in 4 sessions</td>
+<td>2.1 Scalable and loosely coupled architectures · 2.2 Highly available and/or fault-tolerant architectures</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Design High-Performing Architectures</td>
+<td><strong>24%</strong></td>
+<td>~1 in 4 sessions</td>
+<td>3.1 Storage · 3.2 Compute · 3.3 Databases · 3.4 Networking · 3.5 Data ingestion and transformation</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Design Cost-Optimized Architectures</td>
+<td><strong>20%</strong></td>
+<td>~1 in 5 sessions</td>
+<td>4.1 Storage · 4.2 Compute · 4.3 Databases · 4.4 Networking</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="study-time-tips">Study-time tips</h3>
+<ul>
+<li><strong>Weight your hours, don't split them evenly.</strong> Domains 1 and 2 together are 56% of the scored content, so they deserve a little more than half of your time.</li>
+<li><strong>Don't skip Domain 4 because it is the smallest.</strong> Cost questions often reuse services from the other domains, and the deciding phrase is usually "most cost-effective."</li>
+<li><strong>Learn decision patterns, not just service definitions.</strong> Most scenario questions hinge on telling similar options apart: Multi-AZ vs. read replicas, ALB vs. NLB, SQS vs. Kinesis, gateway vs. interface VPC endpoints, Savings Plans vs. Spot.</li>
+<li><strong>Read the last sentence of a scenario first.</strong> It tells you what to optimize for: lowest cost, least operational overhead, lowest latency, or highest availability.</li>
+<li><strong>Review daily with spaced repetition.</strong> Short daily reviews beat long cram sessions. See the <a href="docs/study-roadmap-4-weeks.html">4-week roadmap</a>.</li>
+<li><strong>Practice explaining each answer out loud.</strong> If you can't say <em>why</em> one service fits the constraint better than the others, flag it for another pass.</li>
+</ul>
+<hr />
+<h2 id="whats-in-this-repository">What's in this repository</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/quick-reference-tables.html">docs/quick-reference-tables.md</a></td>
+<td>Scannable comparison tables: S3 storage classes, EBS volume types, file storage, databases, load balancers, VPC connectivity, messaging and streaming, IAM and KMS patterns, disaster recovery, and cost levers</td>
+</tr>
+<tr>
+<td><a href="docs/sample-flashcards.html">docs/sample-flashcards.md</a></td>
+<td>15 original active-recall prompts spread across all 4 domains, with click-to-reveal answers, so you can quiz yourself on GitHub</td>
+</tr>
+<tr>
+<td><a href="docs/study-roadmap-4-weeks.html">docs/study-roadmap-4-weeks.md</a></td>
+<td>A day-by-day 4-week plan that weights each domain by its official percentage and combines concept review, hands-on labs, and spaced repetition</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="suggested-way-to-use-it">Suggested way to use it</h3>
+<ol>
+<li>Read the <a href="docs/study-roadmap-4-weeks.html">4-week roadmap</a> and adjust the hours to your schedule.</li>
+<li>Keep the <a href="docs/quick-reference-tables.html">quick-reference tables</a> open while you study each domain.</li>
+<li>End each study session with the <a href="docs/sample-flashcards.html">sample flashcards</a> for the domain you covered, answering before you reveal.</li>
+<li>In the final week, mix all domains and revisit anything you got wrong.</li>
+</ol>
+<hr />
+<h2 id="free-interactive-preview-and-90-card-anki-sample">Free interactive preview and 90-card Anki sample</h2>
+<ul>
+<li><strong>Interactive SAA-C03 study hub:</strong> flip free sample flashcards and browse decision tables in your browser: <a href="https://certatlas.apps.grok.bot/aws-saa-c03.html">https://certatlas.apps.grok.bot/aws-saa-c03.html</a></li>
+<li><strong>90 free Anki cards on AnkiWeb:</strong> <a href="https://ankiweb.net/shared/info/821205716">https://ankiweb.net/shared/info/821205716</a></li>
+</ul>
+<hr />
+<p>Also available: <a href="docs/saa-c03-study-roadmap-article.html">the full roadmap guide</a>.</p>
+<h2 id="contributing">Contributing</h2>
+<p>Found a typo or a service behavior that could be explained more clearly? Issues and pull requests that improve accuracy or clarity are welcome. Please don't submit exam questions, recalled exam content, or copyrighted material.</p>
+<h2 id="license">License</h2>
+<p>The original study content in this repository is released under the <a href="LICENSE">MIT License</a>. The license does not grant any rights to AWS or Amazon trademarks.</p>
+<hr />
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by Amazon Web Services, Inc.</strong> "AWS", "Amazon Web Services", and "AWS Certified" are trademarks of Amazon.com, Inc. or its affiliates, used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published SAA-C03 Exam Guide v1.1. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam. Service limits and pricing change over time, so confirm details against current AWS documentation before using them in production.</p>
+</main>
+<footer>
+<h2>Optional downloads from CertAtlas</h2><p>CertAtlas created this free study guide and offers optional downloads for the same exam.</p><ul><li><a href="https://certatlas.gumroad.com/l/saa-c03-sample">Free sample download</a> ($0+, pay what you want)</li><li><a href="https://certatlas.gumroad.com/l/saa-c03">Complete bundle</a> ($19 USD)</li></ul><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/aws-saa-c03-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>
