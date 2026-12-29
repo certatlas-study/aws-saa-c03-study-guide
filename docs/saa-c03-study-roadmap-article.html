@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AWS Certified Solutions Architect – Associate exam, code SAA-C03, tests one skill more than any other: choosing the right AWS service for a stated requirement. Most questions describe a workload, add a constraint such as “most cost-effective” or “least operational overhead,” and offer answers that all work technically. Only one fits the constraint best. | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for AWS SAA-C03: The AWS Certified Solutions Architect – Associate exam, code SAA-C03, tests one skill more than any other: choosing the right AWS service for a stated requirement. Most questions describe a workload, add a constraint such as “most cost-effective” or “least operational overhead,” and offer answers that all work technically. Only one fits the constraint best..">
+<link rel="canonical" href="https://certatlas-study.github.io/aws-saa-c03-study-guide/docs/saa-c03-study-roadmap-article.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · AWS SAA-C03</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html">Quick reference</a><a href="saa-c03-study-roadmap-article.html" aria-current="page">Full roadmap guide</a><a href="sample-flashcards.html">Sample flashcards</a><a href="study-roadmap-4-weeks.html">4-week roadmap</a></nav></header>
+<main id="content">
+<p>The AWS Certified Solutions Architect – Associate exam, code SAA-C03, tests one skill more than any other: choosing the right AWS service for a stated requirement. Most questions describe a workload, add a constraint such as “most cost-effective” or “least operational overhead,” and offer answers that all work technically. Only one fits the constraint best.</p>
+<p>This guide covers the exam snapshot from Exam Guide v1.1, the four official domain weights, the architecture trade-offs that decide many scenario questions, a recall method that works better than rereading, and a four-week plan.</p>
+<h2 id="quick-exam-snapshot">Quick exam snapshot</h2>
+<p>Here are the current SAA-C03 details in one place:</p>
+<ul>
+<li><strong>Exam:</strong> AWS Certified Solutions Architect – Associate, exam code SAA-C03</li>
+<li><strong>Exam guide:</strong> Official SAA-C03 Exam Guide v1.1 (October 29, 2026)</li>
+<li><strong>Questions:</strong> 65 in total, of which 50 are scored and 15 are unscored pretest questions</li>
+<li><strong>Question types:</strong> Multiple choice (one correct answer out of four) and multiple response (two or more correct answers out of five or more options)</li>
+<li><strong>Time:</strong> 130 minutes</li>
+<li><strong>Passing score:</strong> 720 on a scaled score of 100 to 1,000</li>
+<li><strong>Scoring model:</strong> Compensatory, so you pass or fail the exam as a whole</li>
+<li><strong>Target candidate:</strong> At least 1 year of hands-on experience designing cloud solutions that use AWS services</li>
+<li><strong>Exam fee:</strong> 150 USD</li>
+</ul>
+<p>The one year of experience is a target profile, not an entry requirement. If you have less hands-on time, plan extra hours for building small architectures yourself.</p>
+<p><strong>The unscored questions are not marked.</strong> You cannot tell which 15 of the 65 do not count, so answer every question as if it counts. Unanswered questions are scored as incorrect, and there is no penalty for guessing, so never leave a question blank.</p>
+<p><strong>The score is scaled.</strong> A 720 is not “72 percent correct,” and AWS does not publish how many scored questions you need to get right. Treat practice-exam percentages as a readiness signal, not as a predicted exam score.</p>
+<p><strong>Compensatory scoring changes how you review.</strong> You do not need to pass each domain separately. A weak Domain 4 can be offset by a strong Domain 1. Track misses by domain and fix the largest gaps first.</p>
+<h2 id="how-saa-c03-questions-are-built">How SAA-C03 questions are built</h2>
+<p>A typical question describes the current setup, then states the requirement and the priority. The priority is often the deciding factor.</p>
+<ul>
+<li><strong>“Most cost-effective”:</strong> Look for a cheaper storage class, a gateway VPC endpoint instead of a NAT gateway, Spot for interruptible work, or a commitment discount for steady usage.</li>
+<li><strong>“Least operational overhead”:</strong> Prefer managed and serverless services, such as Lambda, Fargate, DynamoDB, or Data Firehose, over self-managed EC2 fleets.</li>
+<li><strong>“Highest availability”:</strong> Look for Multi-AZ designs, Auto Scaling groups behind a load balancer, and removing single points of failure.</li>
+<li><strong>“Lowest latency”:</strong> Look for caching, edge services, DynamoDB with DAX, or Kinesis Data Streams.</li>
+<li><strong>“Minimal code changes”:</strong> Look for options that keep the existing protocol, such as Amazon MQ for legacy messaging protocols.</li>
+</ul>
+<p><strong>Read the last sentence of the scenario first.</strong> It usually tells you what to optimize for. Then read the setup, and eliminate answers that break a hard requirement before you compare the rest.</p>
+<p>Multiple-response questions state how many options to select. Select exactly that number.</p>
+<h2 id="the-four-saa-c03-domains-and-how-to-split-your-hours">The four SAA-C03 domains and how to split your hours</h2>
+<p>Weights come from the official SAA-C03 Exam Guide v1.1 and apply to scored content.</p>
+<ul>
+<li><strong>Domain 1, Design Secure Architectures: 30%.</strong> Secure access, secure workloads, and data security controls.</li>
+<li><strong>Domain 2, Design Resilient Architectures: 26%.</strong> Loosely coupled architectures, and highly available or fault-tolerant architectures.</li>
+<li><strong>Domain 3, Design High-Performing Architectures: 24%.</strong> Storage, compute, databases, networking, and data ingestion.</li>
+<li><strong>Domain 4, Design Cost-Optimized Architectures: 20%.</strong> Cost-optimized storage, compute, databases, and networking.</li>
+</ul>
+<p>The guide breaks these domains into 14 task statements: three in Domain 1, two in Domain 2, five in Domain 3, and four in Domain 4. Use them as your checklist.</p>
+<p>A simple rule: <strong>give each domain a share of your study hours close to its exam weight, then move time toward the domains you miss in practice.</strong></p>
+<h3 id="example-a-40-hour-plan">Example: a 40-hour plan</h3>
+<ul>
+<li>Domain 1, 30%: about 12 hours</li>
+<li>Domain 2, 26%: about 10.5 hours</li>
+<li>Domain 3, 24%: about 9.5 hours</li>
+<li>Domain 4, 20%: about 8 hours</li>
+</ul>
+<p>Forty hours is a planning example, not an AWS estimate. Adjust it to your hands-on experience.</p>
+<p>Two adjustments are worth making on purpose:</p>
+<ul>
+<li><strong>Do not study Domain 4 last and rush it.</strong> Cost questions reuse services from every other domain. Knowing S3 storage classes for performance is not the same as knowing their minimum storage durations and retrieval fees.</li>
+<li><strong>Do not treat the domains as separate silos.</strong> One scenario can ask for a secure, resilient, and cost-effective design at once.</li>
+</ul>
+<h3 id="what-to-be-able-to-do-in-each-domain">What to be able to do in each domain</h3>
+<p><strong>Domain 1: Design Secure Architectures (30%)</strong></p>
+<p>For secure access, know the shared responsibility model, least privilege, and how IAM users, groups, roles, and policies fit together. Explain when to use IAM roles and AWS STS for cross-account access, when IAM Identity Center fits workforce sign-in, how service control policies limit accounts in an organization, and when a resource policy such as an S3 bucket policy is simpler.</p>
+<p>For secure workloads, know public and private subnets, security groups, network ACLs, and NAT gateways. Match services to threats: AWS WAF for web exploits such as SQL injection, AWS Shield for DDoS protection, Amazon GuardDuty for threat detection, and AWS Secrets Manager for credentials.</p>
+<p>For data security, know encryption at rest with AWS KMS, TLS certificates from AWS Certificate Manager, key policies, key rotation, backups, and S3 Object Lock.</p>
+<p><strong>Domain 2: Design Resilient Architectures (26%)</strong></p>
+<p>For loose coupling, know queues, publish/subscribe messaging, event buses, and workflow orchestration with AWS Step Functions. Understand stateless versus stateful workloads and horizontal versus vertical scaling.</p>
+<p>For high availability, know Multi-AZ deployments, Auto Scaling groups, load balancers, and Route 53 failover. Know the disaster recovery strategies: backup and restore, pilot light, warm standby, and multi-site active-active, and match each to an RTO and an RPO.</p>
+<p><strong>Domain 3: Design High-Performing Architectures (24%)</strong></p>
+<p>Compare object, block, and file storage: Amazon S3, Amazon EBS, Amazon EFS, and the Amazon FSx family. For compute, know EC2 choices, placement groups, Lambda, Fargate, and AWS Batch. For databases, know when to use Amazon RDS, Amazon Aurora, Amazon DynamoDB, ElastiCache, Amazon Redshift, or Amazon Athena. For networking, know CloudFront, AWS Global Accelerator, Transit Gateway, and VPC endpoints. For ingestion, know Kinesis Data Streams, Amazon Data Firehose, AWS Glue, and Athena.</p>
+<p><strong>Domain 4: Design Cost-Optimized Architectures (20%)</strong></p>
+<p>Know S3 Lifecycle rules and S3 Intelligent-Tiering, and when each is cheaper. Know gp3 versus older EBS volume types. For compute, compare Savings Plans, Reserved Instances, Spot Instances, and Graviton. For databases, compare DynamoDB on-demand and provisioned capacity, and know when Aurora Serverless fits. For networking, know NAT gateway charges, the free S3 and DynamoDB gateway endpoints, and data transfer costs across Availability Zones.</p>
+<h2 id="architecture-trade-offs-that-decide-scenario-questions">Architecture trade-offs that decide scenario questions</h2>
+<p>Both options in each pair are real services that solve similar problems. Learn the deciding phrase.</p>
+<h3 id="security-groups-vs-network-acls">Security groups vs. network ACLs</h3>
+<ul>
+<li><strong>Security groups</strong> are stateful, attach to network interfaces, and support allow rules only. Return traffic is allowed automatically.</li>
+<li><strong>Network ACLs</strong> are stateless, attach to subnets, support allow and deny rules, and are evaluated in rule-number order.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Block one specific malicious IP address” points to a network ACL deny rule, because security groups cannot deny.</p>
+<h3 id="rds-multi-az-vs-read-replicas">RDS Multi-AZ vs. read replicas</h3>
+<ul>
+<li><strong>Multi-AZ deployments</strong> replicate synchronously to a standby in another Availability Zone and fail over automatically. The standard standby does not serve reads.</li>
+<li><strong>Read replicas</strong> replicate asynchronously and serve read traffic, in the same Region or another Region. Promotion for disaster recovery is manual.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Automatic failover” points to Multi-AZ. “Offload reporting queries” points to read replicas.</p>
+<h3 id="nat-gateway-vs-vpc-endpoints">NAT gateway vs. VPC endpoints</h3>
+<ul>
+<li><strong>NAT gateways</strong> let private instances reach the public internet, and charge hourly plus per GB processed.</li>
+<li><strong>Gateway VPC endpoints</strong> give private access to Amazon S3 and DynamoDB at no extra charge.</li>
+<li><strong>Interface VPC endpoints</strong> use AWS PrivateLink to reach many other AWS services privately, with hourly and per-GB charges.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Private instances read from S3, reduce NAT costs” points to an S3 gateway endpoint.</p>
+<h3 id="cloudfront-vs-global-accelerator">CloudFront vs. Global Accelerator</h3>
+<ul>
+<li><strong>Amazon CloudFront</strong> is a content delivery network for HTTP and HTTPS that caches content at edge locations.</li>
+<li><strong>AWS Global Accelerator</strong> routes TCP and UDP traffic over the AWS global network, provides two static anycast IP addresses, and does not cache.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Cache a website or video” points to CloudFront. “Static IP addresses” or “UDP” points to Global Accelerator.</p>
+<h3 id="application-load-balancer-vs-network-load-balancer">Application Load Balancer vs. Network Load Balancer</h3>
+<ul>
+<li><strong>Application Load Balancer</strong> works at Layer 7 and supports path-based and host-based routing.</li>
+<li><strong>Network Load Balancer</strong> works at Layer 4, handles TCP and UDP at very high throughput, and can provide static IP addresses.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Route /api and /images to different targets” points to an ALB. “Static IP” or “UDP” points to an NLB.</p>
+<h3 id="sqs-vs-sns-vs-eventbridge-vs-kinesis">SQS vs. SNS vs. EventBridge vs. Kinesis</h3>
+<ul>
+<li><strong>Amazon SQS</strong> is a queue. Workers pull messages, which buffers bursts and decouples producers from consumers. FIFO queues keep strict order within a message group.</li>
+<li><strong>Amazon SNS</strong> pushes one message to many subscribers, such as several SQS queues, Lambda, email, or SMS.</li>
+<li><strong>Amazon EventBridge</strong> routes events by matching JSON content, connects AWS services and SaaS partners, and supports scheduled rules.</li>
+<li><strong>Kinesis Data Streams</strong> handles high-volume, ordered streaming data that several consumers can read, and retains records for replay.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Buffer and decouple” points to SQS. “Fan out” points to SNS. “Route by event content” points to EventBridge. “Replay a clickstream” points to Kinesis Data Streams.</p>
+<h3 id="pilot-light-vs-warm-standby">Pilot light vs. warm standby</h3>
+<ul>
+<li><strong>Pilot light</strong> keeps data replicated in the recovery Region, but application servers stay switched off until a disaster.</li>
+<li><strong>Warm standby</strong> keeps a scaled-down but fully functional copy running, so it can take traffic quickly.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Database replicating, servers not running” points to pilot light. “Small version always running” points to warm standby.</p>
+<h3 id="savings-plans-vs-spot-instances">Savings Plans vs. Spot Instances</h3>
+<ul>
+<li><strong>Savings Plans and Reserved Instances</strong> discount steady usage in exchange for a one- or three-year commitment. Compute Savings Plans apply across EC2, Fargate, and Lambda.</li>
+<li><strong>Spot Instances</strong> use spare capacity at a large discount but can be interrupted, so they fit fault-tolerant jobs such as batch processing.</li>
+</ul>
+<p><strong>Deciding phrase:</strong> “Steady production workload” points to a commitment discount. “Interruptible overnight jobs” points to Spot.</p>
+<h2 id="why-active-recall-beats-rereading">Why active recall beats rereading</h2>
+<p>Rereading feels productive because the page looks familiar. Familiarity is not recall. On exam day you do not get the comparison chart back. You get a scenario and several plausible answers.</p>
+<p>Active recall means you try to produce the answer before you look. Spaced repetition means you review that item again after a delay, and lengthen the delay when you get it right. Cards you miss come back sooner. That schedule spends your limited hours on weak items instead of on pages you already recognize.</p>
+<p>Flashcards do not replace hands-on labs, the official exam guide, or practice questions. They are good at the distinctions SAA-C03 likes to test: Multi-AZ versus read replicas, gateway versus interface endpoints, SQS versus Kinesis.</p>
+<p>A useful card has one question and a short answer. Add a “why not” line for the closest wrong option, because that is usually where scenario questions catch people.</p>
+<h3 id="five-recall-pairs-to-try-now">Five recall pairs to try now</h3>
+<p>Cover the answer. Say yours out loud. Then check.</p>
+<p><strong>1. Multi-AZ or read replica?</strong></p>
+<p>An RDS MySQL database serves a busy application. Reporting queries slow down customer transactions. The team also wants automatic failover if an Availability Zone fails. Which feature solves which problem?</p>
+<p><strong>Answer:</strong> A read replica solves the reporting problem, because reporting queries can run against the replica. A Multi-AZ deployment solves the failover problem, because it keeps a synchronous standby and fails over automatically.</p>
+<p><strong>2. Gateway endpoint or interface endpoint?</strong></p>
+<p>EC2 instances in private subnets upload logs to an S3 bucket in the same Region through a NAT gateway, and the NAT processing charges are growing. The traffic must stay on the AWS network. What is the most cost-effective change?</p>
+<p><strong>Answer:</strong> Add an S3 gateway VPC endpoint and route the private subnet traffic to S3 through it. Gateway endpoints for S3 and DynamoDB have no hourly or per-GB charge. An S3 interface endpoint would also keep traffic private, but it has hourly and per-GB charges.</p>
+<p><strong>3. SQS or Kinesis Data Streams?</strong></p>
+<p>A web application sends image-processing jobs to a fleet of workers. Traffic spikes, and each job should be handled by one worker. Separately, a clickstream must be read in near real time by three analytics applications, and one needs to reprocess yesterday’s data. Which service fits each case?</p>
+<p><strong>Answer:</strong> SQS fits the image jobs, because it buffers spikes and lets workers pull jobs independently. Kinesis Data Streams fits the clickstream, because multiple consumers can read the same stream and records are retained so they can be read again.</p>
+<p><strong>4. CloudFront or Global Accelerator?</strong></p>
+<p>An online game uses a custom UDP protocol. The company wants two static IP addresses that partners can allow-list, plus fast failover to another Region. Which service fits?</p>
+<p><strong>Answer:</strong> AWS Global Accelerator. It supports TCP and UDP, provides two static anycast IP addresses, and routes users over the AWS global network with fast regional failover. CloudFront is built for HTTP and HTTPS delivery and caching.</p>
+<p><strong>5. Which S3 storage class?</strong></p>
+<p>A company keeps compliance records for seven years. They are rarely accessed, and a retrieval time of 12 hours is acceptable. A separate set of application files has an unknown, changing access pattern. Which storage classes fit?</p>
+<p><strong>Answer:</strong> S3 Glacier Deep Archive fits the compliance records, because it is the lowest-cost S3 class and standard retrieval takes about 12 hours. S3 Intelligent-Tiering fits the files with unknown access patterns, because it moves objects between tiers automatically. If the schedule were predictable, a Lifecycle rule would usually be cheaper than Intelligent-Tiering monitoring fees.</p>
+<p>If you missed one, write it as a card in your own words and review it tomorrow, not in an hour after you have just read the answer.</p>
+<h2 id="a-practical-four-week-roadmap">A practical four-week roadmap</h2>
+<p>This plan assumes about 10 focused hours a week, plus daily reviews of 15 to 20 minutes.</p>
+<p>Use the official exam guide as the checklist. After each task statement, close the document and write what you can still explain.</p>
+<h3 id="week-1-domain-1-secure-architectures">Week 1: Domain 1, secure architectures</h3>
+<ul>
+<li>Read the official exam guide once, including the in-scope services list, and mark every task statement you cannot explain.</li>
+<li>Study IAM roles and policies, policy evaluation, STS, cross-account access, IAM Identity Center, and service control policies.</li>
+<li>Work through VPC security: subnets, route tables, security groups, network ACLs, and NAT gateways.</li>
+<li>Match WAF, Shield, GuardDuty, Inspector, Macie, and Secrets Manager to their use cases.</li>
+<li>Cover KMS keys and key policies, S3 encryption, TLS with ACM, backups, and S3 Object Lock.</li>
+<li>Make recall cards only for items you missed or hesitated on.</li>
+</ul>
+<p>By the end of the week, you should be able to explain how an EC2 application gets S3 access without stored access keys.</p>
+<h3 id="week-2-domain-2-resilient-architectures">Week 2: Domain 2, resilient architectures</h3>
+<ul>
+<li>Study loose coupling with SQS, SNS, EventBridge, and Step Functions, including dead-letter queues.</li>
+<li>Review Auto Scaling groups and stateless tiers.</li>
+<li>Compare load balancers, and study Route 53 routing policies and health checks.</li>
+<li>Compare Multi-AZ deployments and read replicas.</li>
+<li>Learn the four disaster recovery strategies and match each to an RTO and RPO.</li>
+<li>Do a mixed recall review of Weeks 1 and 2.</li>
+</ul>
+<p>By the end of the week, you should be able to pick a disaster recovery strategy from a stated RTO and RPO.</p>
+<h3 id="week-3-domain-3-then-domain-4">Week 3: Domain 3, then Domain 4</h3>
+<ul>
+<li>Cover S3 storage classes, EBS volume types, EFS, and the FSx family.</li>
+<li>Review EC2, placement groups, Lambda, Fargate, and AWS Batch.</li>
+<li>Work through the database decision: relational versus non-relational, transactions versus analytics, and caching.</li>
+<li>Study CloudFront, Global Accelerator, Transit Gateway, and VPC peering.</li>
+<li>Cover Kinesis Data Streams, Data Firehose, Glue, and Athena.</li>
+<li>Move to Domain 4: Lifecycle rules, Intelligent-Tiering, Savings Plans, Spot, DynamoDB capacity modes, and NAT gateway versus gateway endpoint costs.</li>
+</ul>
+<p>By the end of the week, you should be able to pick a storage class from an access pattern and explain why a “cheapest” option is not always cheapest in practice.</p>
+<h3 id="week-4-mixed-recall-practice-questions-and-weak-domains">Week 4: Mixed recall, practice questions, and weak domains</h3>
+<ul>
+<li>Take a timed practice exam of about 65 questions in 130 minutes. Note misses by task statement.</li>
+<li>Reallocate the remaining hours to the weakest domains.</li>
+<li>Review the confusable pairs again, and explain each deciding phrase out loud.</li>
+<li>Practice multiple-response questions.</li>
+<li>In the last two days, stop collecting new resources. Review missed cards and the trade-offs you still confuse.</li>
+<li>Book the exam only when your misses are scattered across domains.</li>
+</ul>
+<p><strong>A four-week plan is a schedule, not a guarantee.</strong> If Week 3 shows large gaps in networking, databases, or IAM, add a fifth week.</p>
+<h2 id="free-study-resources">Free study resources</h2>
+<p>These are optional study aids from CertAtlas. Start with the free ones.</p>
+<ul>
+<li><strong>Free interactive flashcards and decision tables:</strong> <a href="https://certatlas.apps.grok.bot/aws-saa-c03.html">CertAtlas AWS SAA-C03 study page</a>. Use it to review the domain weights, storage, compute, and routing decision tables, and sample cards in the browser.</li>
+<li><strong>Free public study guide on GitHub:</strong> <a href="https://github.com/certatlas-study/aws-saa-c03-study-guide">AWS SAA-C03 study guide repository</a>. It includes quick-reference comparison tables, 15 self-quiz flashcards across the four domains, and a day-by-day four-week plan.</li>
+<li><strong>Free 90-card AnkiWeb sample:</strong> <a href="https://ankiweb.net/shared/info/821205716">AWS SAA-C03 free sample deck on AnkiWeb</a>. This is the spaced-repetition version of the sample deck.</li>
+</ul>
+<p>The sample deck is split across the four domains in proportion to the official weights: 27 cards for Domain 1, 23 for Domain 2, 22 for Domain 3, and 18 for Domain 4.</p>
+<p>Use any of these beside the official exam guide and AWS documentation, not instead of them.</p>
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This article is an unofficial study aid. CertAtlas is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Inc. AWS, Amazon Web Services, AWS Certified, and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates.</p>
+<p>The scenarios and answers in this article are original study prompts written to practice distinctions in the published exam guide. They are not exam questions. This guide contains zero exam dumps and zero recalled exam questions. Nothing here guarantees that you will pass SAA-C03.</p>
+<p>Always check the current exam details and exam guide on the AWS Certification site before you book, and confirm service behavior and pricing against current AWS documentation, because both can change.</p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by Amazon Web Services, Inc.</strong> "AWS", "Amazon Web Services", and "AWS Certified" are trademarks of Amazon.com, Inc. or its affiliates, used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published SAA-C03 Exam Guide v1.1. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam. Service limits and pricing change over time, so confirm details against current AWS documentation before using them in production.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/aws-saa-c03-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAA-C03 Sample Flashcards: 15 Active-Recall Prompts | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for AWS SAA-C03: SAA-C03 Sample Flashcards: 15 Active-Recall Prompts.">
+<link rel="canonical" href="https://certatlas-study.github.io/aws-saa-c03-study-guide/docs/sample-flashcards.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · AWS SAA-C03</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html">Quick reference</a><a href="saa-c03-study-roadmap-article.html">Full roadmap guide</a><a href="sample-flashcards.html" aria-current="page">Sample flashcards</a><a href="study-roadmap-4-weeks.html">4-week roadmap</a></nav></header>
+<main id="content">
+<h1 id="saa-c03-sample-flashcards-15-active-recall-prompts">SAA-C03 Sample Flashcards: 15 Active-Recall Prompts</h1>
+<p>Fifteen original recall prompts for the AWS Certified Solutions Architect – Associate (SAA-C03) exam, spread across all four domains in proportion to their weights. Read the question, answer it in your own words (out loud or on paper), then click <strong>Show answer</strong> to check yourself. Mark any prompt you missed and come back to it the next day.</p>
+<p>These are study prompts written for this guide. They are <strong>not</strong> exam questions.</p>
+<p><a href="../index.html">Back to README</a> · <a href="quick-reference-tables.html">Quick-reference tables</a> · <a href="study-roadmap-4-weeks.html">4-week roadmap</a></p>
+<hr />
+<h2 id="domain-1--design-secure-architectures-30">Domain 1 · Design Secure Architectures (30%)</h2>
+<h3 id="1-credentials-for-an-application-on-ec2">1. Credentials for an application on EC2</h3>
+<p>A reporting application running on Amazon EC2 needs to read objects from an S3 bucket. The team currently stores an IAM user's access keys in a configuration file on the instance. What is the more secure design?</p>
+<details>
+<summary>Show answer</summary>
+<p>Create an <strong>IAM role</strong> with least-privilege permissions to the bucket and attach it to the instance through an <strong>instance profile</strong>. The AWS SDK then retrieves short-lived, automatically rotated credentials from the instance metadata service, so no long-lived keys are stored on the server.</p>
+<p>To harden this further, require <strong>IMDSv2</strong>, which uses session tokens and reduces the risk of credentials being stolen through server-side request forgery.</p>
+</details>
+<h3 id="2-security-groups-vs-network-acls">2. Security groups vs. network ACLs</h3>
+<p>How do security groups and network ACLs differ, and which one would you use to block traffic from one specific malicious IP address?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Security groups</strong> work at the network interface level, are <strong>stateful</strong> (return traffic is allowed automatically), support <strong>allow rules only</strong>, and evaluate all rules together.</li>
+<li><strong>Network ACLs</strong> work at the <strong>subnet</strong> level, are <strong>stateless</strong> (return traffic, including ephemeral ports, must be allowed explicitly), support <strong>allow and deny</strong> rules, and are evaluated in numbered order until the first match.</li>
+</ul>
+<p>To block one specific IP address, add a <strong>deny rule to the network ACL</strong> with a lower rule number than the allow rules. A security group cannot express a deny.</p>
+</details>
+<h3 id="3-cross-account-access-for-a-vendor">3. Cross-account access for a vendor</h3>
+<p>A third-party auditing company needs temporary, read-only access to resources in your AWS account. Which approach follows AWS best practice, and what extra protection should you add?</p>
+<details>
+<summary>Show answer</summary>
+<p>Create a <strong>cross-account IAM role</strong> in your account with read-only permissions, and a trust policy that allows the vendor's account to call <code>sts:AssumeRole</code>. The vendor receives temporary credentials instead of permanent ones.</p>
+<p>Add an <strong>external ID</strong> condition to the trust policy. This protects against the <strong>confused deputy</strong> problem, where a third party could be tricked into using its access on behalf of someone else.</p>
+</details>
+<h3 id="4-audit-trail-for-encryption-keys">4. Audit trail for encryption keys</h3>
+<p>A compliance team requires that data in S3 be encrypted with keys whose use is logged, and whose access policy the team controls. Which S3 encryption option fits, and what can reduce KMS request costs at high volume?</p>
+<details>
+<summary>Show answer</summary>
+<p>Use <strong>SSE-KMS</strong> with a <strong>customer managed key</strong>. Key usage is recorded in AWS CloudTrail, and the key policy lets you control who can use or manage the key. SSE-S3 does not give you this level of control or key-use auditing.</p>
+<p>At high request rates, enable <strong>S3 Bucket Keys</strong>. S3 uses a bucket-level key derived from KMS, which reduces calls to KMS and can lower KMS request costs by up to 99%.</p>
+</details>
+<h3 id="5-protecting-records-from-deletion">5. Protecting records from deletion</h3>
+<p>A financial firm must keep records in S3 for seven years, and no user, including the root user, may delete or overwrite them during that time. Which control meets this requirement?</p>
+<details>
+<summary>Show answer</summary>
+<p>Enable <strong>S3 Versioning</strong> and <strong>S3 Object Lock in compliance mode</strong> with a seven-year retention period. In compliance mode, the retention cannot be shortened or removed, and protected object versions cannot be deleted or overwritten by anyone, including the root user.</p>
+<p><strong>Governance mode</strong> is different: users with the <code>s3:BypassGovernanceRetention</code> permission can override it. A <strong>legal hold</strong> has no expiry date and stays until it is removed.</p>
+</details>
+<hr />
+<h2 id="domain-2--design-resilient-architectures-26">Domain 2 · Design Resilient Architectures (26%)</h2>
+<h3 id="6-processing-orders-in-sequence">6. Processing orders in sequence</h3>
+<p>An order-processing system must handle messages in the exact order they were sent, and each message must be processed only once. Which messaging option fits?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>Amazon SQS FIFO queues.</strong> They preserve strict first-in, first-out ordering within a message group and provide exactly-once processing through a deduplication window.</p>
+<p><strong>SQS Standard</strong> queues offer best-effort ordering and at-least-once delivery, so duplicates and out-of-order messages are possible.</p>
+</details>
+<h3 id="7-multi-az-vs-read-replicas">7. Multi-AZ vs. read replicas</h3>
+<p>A production Amazon RDS for PostgreSQL database must fail over automatically if an Availability Zone fails. A separate reporting workload is slowing down the main application. Which features address each need?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Automatic failover:</strong> an <strong>RDS Multi-AZ</strong> deployment keeps a synchronous standby in another AZ and fails over automatically. In a Multi-AZ DB instance deployment, the standby does not serve read traffic.</li>
+<li><strong>Reporting load:</strong> add one or more <strong>read replicas</strong>, which use asynchronous replication and serve read-only queries, and point the reporting workload at them.</li>
+</ul>
+<p>Multi-AZ is for availability; read replicas are for scaling reads.</p>
+</details>
+<h3 id="8-static-ip-addresses-with-path-based-routing">8. Static IP addresses with path-based routing</h3>
+<p>A partner's firewall can allow-list only fixed IP addresses. Your web application also needs path-based routing and AWS WAF. How can you meet both requirements?</p>
+<details>
+<summary>Show answer</summary>
+<p>Use a <strong>Network Load Balancer</strong>, which provides a static IP address per Availability Zone, with the <strong>Application Load Balancer as its target</strong>. The ALB provides path-based routing and supports AWS WAF.</p>
+<p><strong>AWS Global Accelerator</strong> in front of the ALB is another way to provide static anycast IP addresses with Layer 7 features behind them. An ALB alone has a DNS name but no static IP addresses.</p>
+</details>
+<h3 id="9-pilot-light-vs-warm-standby">9. Pilot light vs. warm standby</h3>
+<p>What is the difference between the pilot light and warm standby disaster recovery strategies?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Pilot light:</strong> the data layer is replicated and running in the recovery Region, but the application servers are <strong>off</strong> until a disaster occurs. Recovery requires starting or provisioning compute first.</li>
+<li><strong>Warm standby:</strong> a <strong>scaled-down copy of the full stack</strong>, including running application servers, is always on in the recovery Region. It can serve reduced traffic immediately and then scale out.</li>
+</ul>
+<p>Warm standby recovers faster but costs more than pilot light.</p>
+</details>
+<hr />
+<h2 id="domain-3--design-high-performing-architectures-24">Domain 3 · Design High-Performing Architectures (24%)</h2>
+<h3 id="10-choosing-an-ebs-volume-type">10. Choosing an EBS volume type</h3>
+<p>A self-managed database on EC2 needs more than 30,000 sustained IOPS with sub-millisecond latency. Separately, a log-processing server writes large files sequentially and needs low-cost throughput. Which volume type fits each?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Database:</strong> <strong>io2 Block Express</strong>, a provisioned IOPS SSD volume that supports up to 256,000 IOPS and sub-millisecond latency.</li>
+<li><strong>Log processing:</strong> <strong>st1 (Throughput Optimized HDD)</strong>, designed for large, sequential workloads at lower cost. Note that st1 and sc1 cannot be boot volumes.</li>
+</ul>
+<p>For general-purpose workloads, <strong>gp3</strong> is the usual default.</p>
+</details>
+<h3 id="11-shared-storage-for-a-linux-web-tier">11. Shared storage for a Linux web tier</h3>
+<p>Several Linux EC2 instances in an Auto Scaling group across multiple Availability Zones need to read and write the same files at the same time. Which storage service fits, and why not EBS or S3?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>Amazon EFS</strong> in its Standard (multi-AZ) storage class. It is a shared NFS file system that many Linux instances can mount concurrently across AZs.</p>
+<ul>
+<li>An <strong>EBS volume</strong> is tied to one AZ and is normally attached to one instance (Multi-Attach is limited to provisioned IOPS volumes in the same AZ).</li>
+<li><strong>Amazon S3</strong> is object storage accessed through an API, not a mounted POSIX file system.</li>
+</ul>
+<p>If the clients were Windows servers using SMB, <strong>Amazon FSx for Windows File Server</strong> would be the better fit.</p>
+</details>
+<h3 id="12-microsecond-reads-from-dynamodb">12. Microsecond reads from DynamoDB</h3>
+<p>A gaming application reads the same popular DynamoDB items millions of times per day and needs microsecond read latency, with as little application change as possible. What should you add?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>DynamoDB Accelerator (DAX)</strong>, an in-memory cache that is compatible with the DynamoDB API and serves cached reads in microseconds.</p>
+<p><strong>Amazon ElastiCache</strong> is a good general-purpose cache, but it requires application logic to manage cache reads and writes, and it is not API-compatible with DynamoDB.</p>
+</details>
+<hr />
+<h2 id="domain-4--design-cost-optimized-architectures-20">Domain 4 · Design Cost-Optimized Architectures (20%)</h2>
+<h3 id="13-private-instances-downloading-from-s3">13. Private instances downloading from S3</h3>
+<p>Private EC2 instances download tens of terabytes per month from an S3 bucket in the same Region, and the traffic currently goes through a NAT gateway. How can you reduce the cost while keeping traffic private?</p>
+<details>
+<summary>Show answer</summary>
+<p>Add an <strong>S3 gateway VPC endpoint</strong> and add a route for S3 to the private subnet route tables. Gateway endpoints for S3 and DynamoDB have <strong>no hourly or per-GB charge</strong>, and traffic stays on the AWS network.</p>
+<p>An <strong>S3 interface endpoint</strong> also keeps traffic private, but it has hourly and per-GB charges. It is needed when S3 must be reached privately from <strong>outside</strong> the VPC, such as from on-premises over Direct Connect or VPN, because gateway endpoints are reachable only from within the VPC.</p>
+</details>
+<h3 id="14-a-flexible-compute-commitment">14. A flexible compute commitment</h3>
+<p>A company runs a steady baseline of EC2 instances but plans to move some services to AWS Fargate and AWS Lambda, and possibly change Regions, within the year. Which one-year commitment gives savings without locking it in?</p>
+<details>
+<summary>Show answer</summary>
+<p>A <strong>Compute Savings Plan</strong>. It applies automatically across EC2 instance families, sizes, operating systems, and Regions, and also covers AWS Fargate and AWS Lambda usage.</p>
+<p><strong>EC2 Instance Savings Plans</strong> and <strong>Standard Reserved Instances</strong> offer a larger discount but are tied to one instance family and Region. <strong>Spot Instances</strong> are not suitable for a baseline that must not be interrupted.</p>
+</details>
+<h3 id="15-unknown-s3-access-patterns">15. Unknown S3 access patterns</h3>
+<p>A research team stores large files in S3. Some files are read heavily for a week, then untouched for months, and old files are sometimes requested again without warning. The team wants the most cost-effective storage with no retrieval fees. Which storage class fits?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>S3 Intelligent-Tiering.</strong> It moves objects automatically between access tiers based on changing access patterns, charges a small monthly monitoring fee per object, and has <strong>no retrieval fees</strong>.</p>
+<p>Lifecycle rules to Standard-IA suit <strong>predictable</strong> schedules, but Standard-IA charges per-GB retrieval fees, which add up when old files are suddenly read often. The monitoring fee matters mainly for very large numbers of small objects.</p>
+</details>
+<hr />
+<h2 id="keep-practicing">Keep practicing</h2>
+<ul>
+<li>Flip more free sample cards and browse decision tables on the <a href="https://certatlas.apps.grok.bot/aws-saa-c03.html">interactive SAA-C03 study hub</a>.</li>
+<li>Follow the <a href="study-roadmap-4-weeks.html">4-week roadmap</a> to schedule reviews.</li>
+</ul>
+<hr />
+<p><em>Unofficial study aid. Not affiliated with, sponsored by, or endorsed by Amazon Web Services, Inc. "AWS", "Amazon Web Services", and "AWS Certified" are trademarks of Amazon.com, Inc. or its affiliates. Original study prompts only; no exam dumps or recalled exam questions, and no guarantee of passing.</em></p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by Amazon Web Services, Inc.</strong> "AWS", "Amazon Web Services", and "AWS Certified" are trademarks of Amazon.com, Inc. or its affiliates, used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published SAA-C03 Exam Guide v1.1. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam. Service limits and pricing change over time, so confirm details against current AWS documentation before using them in production.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/aws-saa-c03-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>
