@@ -81,7 +81,7 @@ The original study content in this repository is released under the [MIT License
 
 ## Optional full bundle
 
-If you want a larger set after trying the free material, CertAtlas also offers an optional [$24 complete SAA-C03 bundle](https://certatlas.gumroad.com/l/saa-c03) (56-page visual atlas in A4 and US Letter, plus a 720-card Anki deck).
+If you want a larger set after trying the free material, CertAtlas also offers an optional [$19 complete SAA-C03 bundle](https://certatlas.gumroad.com/l/saa-c03) (56-page visual atlas in A4 and US Letter, plus a 720-card Anki deck).
 
 ---
 
